@@ -3539,7 +3539,7 @@ properties:
     default: false
     examples:
       - true
-  allow_underscore_prefixed_registration:
+  allow_underscore_prefixed_localpart:
     type: boolean
     description: >-
       Whether users are allowed to register with a underscore-prefixed

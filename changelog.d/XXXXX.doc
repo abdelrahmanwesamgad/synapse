@@ -1,0 +1,1 @@
+Fix the documented name of the `allow_underscore_prefixed_localpart` option, which was documented as `allow_underscore_prefixed_registration`.
