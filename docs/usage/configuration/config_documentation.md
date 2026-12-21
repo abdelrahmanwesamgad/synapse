@@ -3435,6 +3435,19 @@ Example configuration:
 signing_key_path: CONFDIR/SERVERNAME.signing.key
 ```
 ---
+### `signing_key`
+
+*(string)* An alternative to [`signing_key_path`](#signing_key_path): the signing key to sign events and federation requests with, given inline in the configuration instead of in a file. If this is set, `signing_key_path` is ignored.
+
+The value has the same format as a line of a signing key file: three space-separated parts, the algorithm (`ed25519`), the key version (for example `a_AbCd`) and the base64-encoded private key.
+
+There is no default for this option.
+
+Example configuration:
+```yaml
+signing_key: ed25519 a_AbCd BASE64_ENCODED_PRIVATE_KEY
+```
+---
 ### `old_signing_keys`
 
 *(object)* The keys that the server used to sign messages with but won't use to sign new messages.

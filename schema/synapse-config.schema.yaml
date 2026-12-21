@@ -3938,6 +3938,20 @@ properties:
     default: null
     examples:
       - CONFDIR/SERVERNAME.signing.key
+  signing_key:
+    type: string
+    description: >-
+      An alternative to [`signing_key_path`](#signing_key_path): the signing key
+      to sign events and federation requests with, given inline in the
+      configuration instead of in a file. If this is set, `signing_key_path` is
+      ignored.
+
+
+      The value has the same format as a line of a signing key file: three
+      space-separated parts, the algorithm (`ed25519`), the key version (for
+      example `a_AbCd`) and the base64-encoded private key.
+    examples:
+      - ed25519 a_AbCd BASE64_ENCODED_PRIVATE_KEY
   old_signing_keys:
     type: object
     description: >-
