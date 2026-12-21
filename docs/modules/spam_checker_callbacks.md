@@ -18,7 +18,15 @@ _Changed in Synapse v1.60.0: `synapse.module_api.NOT_SPAM` and `synapse.module_a
 async def check_event_for_spam(event: "synapse.module_api.EventBase") -> Union["synapse.module_api.NOT_SPAM", "synapse.module_api.errors.Codes", str, bool]
 ```
 
-Called when receiving an event from a client or via federation. The callback must return one of:
+Called when receiving an event from a client or via federation.
+
+Note that, for events sent by local users through the client-server API, this callback is
+not called for membership events (`m.room.member`), such as joins, leaves and invites.
+Use [`user_may_join_room`](#user_may_join_room) and [`user_may_invite`](#user_may_invite)
+to check joins and invites; there is no callback for leaves. Events received via
+federation are passed to this callback whatever their type.
+
+The callback must return one of:
   - `synapse.module_api.NOT_SPAM`, to allow the operation. Other callbacks may still 
     decide to reject it.
   - `synapse.module_api.errors.Codes` to reject the operation with an error code. In case
