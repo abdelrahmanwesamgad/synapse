@@ -558,7 +558,9 @@ Options for each entry include:
 
   _Added in Synapse 1.89.0_: Unix socket support
 
-* `mode` (integer|null): The file permissions to set on the UNIX socket. Defaults to `666` if unset or null.
+* `mode` (integer|null): The file permissions to set on the UNIX socket. Defaults to `0666` if unset or null.
+
+  Write the mode as an octal number with a leading zero, for example `0660`. YAML reads `660` (no leading zero) as the decimal number 660, which is the mode `01224`, and does not accept the `0o660` form as a number.
 
   **Note:** Must be set as `type: http` (does not support `metrics` and `manhole`). Also make sure that `metrics` is not included in `resources` -> `names`
 

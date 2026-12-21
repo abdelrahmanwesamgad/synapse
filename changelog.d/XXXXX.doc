@@ -1,0 +1,1 @@
+Fix the `mode` option of Unix socket listeners being documented as defaulting to `666`; document that it must be written in octal with a leading zero.
